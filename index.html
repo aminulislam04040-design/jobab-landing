@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobab | Banglish replies for your Messenger Page</title>
+<meta name="description" content="A Facebook Messenger chatbot that answers customer questions in Banglish, Bangla and English from a shop's own documents, and hands over to a human when it is not sure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f3;--surface:#ffffff;--ink:#13221b;--muted:#51655b;--line:#d3ded7;--green:#0d5c43;--green-d:#083d2c;--red:#c9303f;--tint:#e1efe7;--bubble:#eaf0ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1612;--surface:#16211b;--ink:#e8f0ea;--muted:#9bb0a4;--line:#27382f;--green:#3fb689;--green-d:#2a8f6a;--red:#ff6b78;--tint:#1a2c23;--bubble:#203027}}
+:root[data-theme="dark"]{--bg:#0e1612;--surface:#16211b;--ink:#e8f0ea;--muted:#9bb0a4;--line:#27382f;--green:#3fb689;--green-d:#2a8f6a;--red:#ff6b78;--tint:#1a2c23;--bubble:#203027}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 "Hind Siliguri",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hind Siliguri",system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none;display:flex;gap:10px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--tint)}
+.nav nav{display:flex;gap:26px;align-items:center;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--green);color:#fff!important;padding:12px 22px;border-radius:10px;font:600 16px "Hind Siliguri",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--green-d)}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--green)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:72px 0 80px}
+.hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:800}
+.hero p.lead{margin:22px 0 30px;color:var(--muted);font-size:19px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(8,61,44,.12)}
+.chat-top{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+.chat-top small{margin-left:auto;color:var(--muted);font-weight:400}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:16px 0 6px;min-height:340px}
+.m{max-width:84%;padding:10px 14px;border-radius:16px;font-size:15.5px;line-height:1.5;animation:pop .35s ease both}
+.m.u{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:var(--bubble);border-bottom-left-radius:4px}
+.m.h{align-self:flex-start;background:transparent;border:1.5px dashed var(--red);color:var(--ink);border-bottom-left-radius:4px}
+.tag{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.m.h .tag{color:var(--red);font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.replay{margin-top:8px;font-size:14px;background:none;border:0;color:var(--green);cursor:pointer;font-family:inherit;font-weight:600;padding:4px}
+section{padding:76px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;max-width:18em}
+section .sub{color:var(--muted);margin-top:14px;max-width:38em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;counter-reset:s}
+.step{padding:0 28px 0 0}
+.step+.step{padding-left:28px;border-left:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--green);font:700 16px "Bricolage Grotesque",sans-serif;margin-bottom:16px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:16px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:40px}
+.f{padding:22px 0;border-top:1px solid var(--line)}
+.f h3{font-size:20px;margin-bottom:6px}
+.f p{color:var(--muted);font-size:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 24px}
+.rules div{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+.rules div:last-child{border:0}
+.rules b{color:var(--red);min-width:9.5em;font-weight:600}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stack span{border:1px solid var(--line);background:var(--surface);padding:7px 16px;border-radius:999px;font-size:15px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.team div{padding-top:14px;border-top:2px solid var(--green)}
+.team b{display:block;font:700 19px "Bricolage Grotesque",sans-serif}
+.team span{color:var(--muted);font-size:15px}
+.final{background:var(--green-d);color:#fff;border-radius:24px;padding:56px 48px;margin:76px 0}
+.final h2{color:#fff;max-width:16em}
+.final p{color:#cfe6da;margin:14px 0 26px;max-width:34em}
+.final .btn{background:#fff;color:var(--green-d)!important}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.hero,.split{grid-template-columns:1fr;gap:40px}.steps,.team{grid-template-columns:1fr;gap:28px}.step,.step+.step{padding:0;border:0}.feat{grid-template-columns:1fr}.nav nav a:not(.btn){display:none}.final{padding:40px 26px}.rules div{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){.m{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="dot"></span>Jobab</a>
+  <nav>
+    <a href="#how">How it works</a><a href="#features">Features</a><a href="#handoff">Human handoff</a><a href="#team">Team</a>
+    <a class="btn" href="https://app.YOURDOMAIN.com">Admin login</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Customers ask in Banglish. Your page answers in seconds.</h1>
+    <p class="lead">Jobab reads your shop's own documents and replies to Messenger customers in Banglish, Bangla or English. When it is not sure, it hands the chat to a person instead of guessing.</p>
+    <div class="cta"><a class="btn" href="https://m.me/YOUR_PAGE_USERNAME">Try it on Messenger</a><a class="btn ghost" href="#how">See how it works</a></div>
+  </div>
+  <div class="chat" aria-label="Example conversation">
+    <div class="chat-top"><span class="dot"></span>Renesence Fragrance<small>Demo</small></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <button class="replay" id="replay" type="button">Replay conversation</button>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <h2>From a shop's documents to a working Messenger bot</h2>
+  <p class="sub">A shop owner does not write rules or train a model. They upload what they already have.</p>
+  <div class="steps">
+    <div class="step"><h3>Upload your documents</h3><p>Prices, delivery, return policy, payment methods, FAQs. Plain Word or text files are enough.</p></div>
+    <div class="step"><h3>Connect your Facebook Page</h3><p>Link the Page once from the Admin Console. Each business gets its own separate knowledge base.</p></div>
+    <div class="step"><h3>Customers get answers</h3><p>The bot finds the right part of your documents and replies. Anything it cannot answer goes to your team.</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>Built for how Bangladeshi online shops talk</h2>
+  <div class="feat">
+    <div class="f"><h3>Understands Banglish</h3><p>"Dam koto?", "delivery koto din lagbe?" and mixed Bangla-English messages work the same as proper sentences.</p></div>
+    <div class="f"><h3>Answers only from your documents</h3><p>If a price or policy is not written down, the bot does not invent one. This keeps wrong answers low.</p></div>
+    <div class="f"><h3>Many shops, one system</h3><p>A multi-tenant Admin Console lets one installation serve different businesses, each with its own documents.</p></div>
+    <div class="f"><h3>Images and files go to a person</h3><p>Payment screenshots and photos of damaged items are passed to your team right away.</p></div>
+    <div class="f"><h3>Runs on Cloudflare</h3><p>Fast replies and a free-tier-friendly setup, so a small shop does not need servers.</p></div>
+    <div class="f"><h3>Built for research</h3><p>Developed as a final-year thesis and tested against existing chatbot tools on the same questions.</p></div>
+  </div>
+</div></section>
+
+<section id="handoff"><div class="wrap split">
+  <div>
+    <h2>It knows when to stop and call a human</h2>
+    <p class="sub">A wrong answer costs a sale. A handoff costs a minute. Jobab is designed to choose the handoff whenever a conversation needs a person.</p>
+    <div class="stack"><span>Cloudflare Workers</span><span>Cloudflare D1</span><span>RAG retrieval</span><span>Messenger Platform</span></div>
+  </div>
+  <div class="rules">
+    <div><b>Complaints</b><span>Angry or refund-related messages go straight to your team.</span></div>
+    <div><b>Low confidence</b><span>If the documents do not clearly contain the answer, the bot says so and asks a person to reply.</span></div>
+    <div><b>Images and files</b><span>Attachments are never guessed at. They are routed to a human.</span></div>
+    <div><b>Sensitive topics</b><span>Medical or dosage questions are not answered. The customer is directed to a pharmacist.</span></div>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <h2>About this project</h2>
+  <p class="sub">Jobab is the practical part of our final-year BSc thesis in Computer Science and Engineering: evaluating a Banglish RAG chatbot with human handoff for online businesses.</p>
+  <div class="team">
+    <div><b>Md. Aminul Islam Mamun</b><span>Thesis team member</span></div>
+    <div><b>Abdullah Al Yeamin</b><span>Thesis team member</span></div>
+    <div><b>Sojib Khan</b><span>Thesis team member</span></div>
+  </div>
+  <p class="sub" style="margin-top:28px">Supervisor: Mimun Barid Sir</p>
+</div></section>
+
+<div class="wrap"><div class="final">
+  <h2>Want to see it answer your questions?</h2>
+  <p>Message our demo Page in Banglish, or log in to the Admin Console to see how documents are managed.</p>
+  <a class="btn" href="https://m.me/YOUR_PAGE_USERNAME">Open Messenger</a>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Jobab. Final-year thesis project.</span>
+  <span><a href="privacy.html">Privacy policy</a> &nbsp;|&nbsp; <a href="https://app.YOURDOMAIN.com">Admin login</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var box=document.getElementById('msgs'),btn=document.getElementById('replay'),timers=[];
+  var script=[
+    ['u','Bhai Oud Royale 50ml er dam koto?'],
+    ['b','Oud Royale 50ml er dam 2,800 taka. Eta unisex, woody gondho, 8-10 ghonta thake.','Answered from the product list'],
+    ['u','Dhaka te delivery koto din lagbe?'],
+    ['b','Dhaka te 2-3 working day lage, delivery charge 70 taka. 3,000 taka er upore free.','Answered from the delivery policy'],
+    ['u','Perfume ta nakli, taka ferot chai ekhoni!'],
+    ['h','Apnar somossha ta amader team er kache pathachhi. Ekjon manush kichukkhon er moddhe reply dibe.','Handed off to a human']
+  ];
+  function add(i){
+    var s=script[i],d=document.createElement('div');
+    d.className='m '+s[0];d.textContent=s[1];
+    if(s[2]){var t=document.createElement('span');t.className='tag';t.textContent=s[2];d.appendChild(t)}
+    box.appendChild(d);
+  }
+  function play(){
+    timers.forEach(clearTimeout);timers=[];box.innerHTML='';
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){script.forEach(function(_,i){add(i)});return}
+    script.forEach(function(_,i){timers.push(setTimeout(function(){add(i)},i*1400))});
+  }
+  btn.addEventListener('click',play);play();
+})();
+</script>
+</body>
+</html>
